@@ -216,3 +216,6 @@ uploads/
 
 # spec-related files
 docmind-spec/
+
+# assistant-related files
+.claude
