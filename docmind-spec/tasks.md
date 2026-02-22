@@ -395,7 +395,7 @@ queued → parsing (0.1) → chunking (0.3) → embedding (0.6) → storing (0.9
 ---
 
 ### Task 012: LLM Generator + Citation Injection
-**Status**: [ ] Todo  
+**Status**: [x] Done  
 **Depends on**: Task 010, Task 011  
 **Effort**: M
 
@@ -739,7 +739,7 @@ data: [DONE]
 | 009 | Hybrid Retriever (RRF) | RAG Core | S | [x] |
 | 010 | Cohere Reranker | RAG Core | S | [x] |
 | 011 | Conversation Memory | RAG Core | S | [x] |
-| 012 | LLM Generator + Citations | RAG Core | M | [ ] |
+| 012 | LLM Generator + Citations | RAG Core | M | [x] |
 | 013 | RAG Engine + Chat API | RAG Core | L | [ ] |
 | 014 | RAGAS Evaluation Pipeline | Evaluation | M | [ ] |
 | 015 | Analytics API | Evaluation | S | [ ] |
