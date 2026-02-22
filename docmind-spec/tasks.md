@@ -340,7 +340,7 @@ queued → parsing (0.1) → chunking (0.3) → embedding (0.6) → storing (0.9
 ---
 
 ### Task 010: Cohere Reranker
-**Status**: [ ] Todo  
+**Status**: [x] Done  
 **Depends on**: Task 009  
 **Effort**: S
 
@@ -737,7 +737,7 @@ data: [DONE]
 | 007 | Ingestion Pipeline + API | Foundation | L | [ ] |
 | 008 | BM25 Sparse Retriever | RAG Core | M | [ ] |
 | 009 | Hybrid Retriever (RRF) | RAG Core | S | [x] |
-| 010 | Cohere Reranker | RAG Core | S | [ ] |
+| 010 | Cohere Reranker | RAG Core | S | [x] |
 | 011 | Conversation Memory | RAG Core | S | [ ] |
 | 012 | LLM Generator + Citations | RAG Core | M | [ ] |
 | 013 | RAG Engine + Chat API | RAG Core | L | [ ] |
