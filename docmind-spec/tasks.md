@@ -478,7 +478,7 @@ data: [DONE]
 ## Phase 3 — Evaluation + Analytics
 
 ### Task 014: RAGAS Evaluation Pipeline
-**Status**: [ ] Todo  
+**Status**: [x] Done  
 **Depends on**: Task 013  
 **Effort**: M
 
@@ -741,7 +741,7 @@ data: [DONE]
 | 011 | Conversation Memory | RAG Core | S | [x] |
 | 012 | LLM Generator + Citations | RAG Core | M | [x] |
 | 013 | RAG Engine + Chat API | RAG Core | L | [x] |
-| 014 | RAGAS Evaluation Pipeline | Evaluation | M | [ ] |
+| 014 | RAGAS Evaluation Pipeline | Evaluation | M | [x] |
 | 015 | Analytics API | Evaluation | S | [ ] |
 | 016 | Next.js Scaffold + Auth | Frontend | M | [ ] |
 | 017 | Document Management UI | Frontend | M | [ ] |
