@@ -436,7 +436,7 @@ Conversation history:
 ---
 
 ### Task 013: RAG Engine + Chat API (SSE)
-**Status**: [ ] Todo  
+**Status**: [x] Done  
 **Depends on**: Task 012  
 **Effort**: L
 
@@ -740,7 +740,7 @@ data: [DONE]
 | 010 | Cohere Reranker | RAG Core | S | [x] |
 | 011 | Conversation Memory | RAG Core | S | [x] |
 | 012 | LLM Generator + Citations | RAG Core | M | [x] |
-| 013 | RAG Engine + Chat API | RAG Core | L | [ ] |
+| 013 | RAG Engine + Chat API | RAG Core | L | [x] |
 | 014 | RAGAS Evaluation Pipeline | Evaluation | M | [ ] |
 | 015 | Analytics API | Evaluation | S | [ ] |
 | 016 | Next.js Scaffold + Auth | Frontend | M | [ ] |
