@@ -366,7 +366,7 @@ queued → parsing (0.1) → chunking (0.3) → embedding (0.6) → storing (0.9
 ---
 
 ### Task 011: Conversation Memory
-**Status**: [ ] Todo  
+**Status**: [x] Done  
 **Depends on**: Task 003  
 **Effort**: S
 
@@ -738,7 +738,7 @@ data: [DONE]
 | 008 | BM25 Sparse Retriever | RAG Core | M | [ ] |
 | 009 | Hybrid Retriever (RRF) | RAG Core | S | [x] |
 | 010 | Cohere Reranker | RAG Core | S | [x] |
-| 011 | Conversation Memory | RAG Core | S | [ ] |
+| 011 | Conversation Memory | RAG Core | S | [x] |
 | 012 | LLM Generator + Citations | RAG Core | M | [ ] |
 | 013 | RAG Engine + Chat API | RAG Core | L | [ ] |
 | 014 | RAGAS Evaluation Pipeline | Evaluation | M | [ ] |
