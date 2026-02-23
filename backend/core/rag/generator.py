@@ -14,7 +14,6 @@ from core.vectorstore.base import SearchResult
 logger = structlog.get_logger(__name__)
 
 MODEL = "gpt-5-mini"
-TEMPERATURE = 0.3
 
 CITATION_PATTERN = re.compile(r"\[SOURCE:\s*(.+?),\s*page\s*(\d+)\]")
 
@@ -115,7 +114,6 @@ async def generate_stream(
     try:
         stream = await client.chat.completions.create(
             model=MODEL,
-            temperature=TEMPERATURE,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": query},
