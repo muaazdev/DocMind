@@ -11,7 +11,8 @@ from database import get_session
 from main import app
 from models import Base
 
-TEST_DATABASE_URL = settings.postgres_url
+# Use a separate test database to avoid destroying dev data
+TEST_DATABASE_URL = settings.postgres_url.replace("/docmind", "/docmind_test")
 
 
 @pytest_asyncio.fixture
