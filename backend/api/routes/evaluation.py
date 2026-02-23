@@ -27,7 +27,7 @@ router = APIRouter(prefix="/v1/evaluation", tags=["evaluation"])
 
 
 async def _get_redis() -> Redis:
-    return Redis.from_url(settings.redis_url, decode_responses=True)
+    return Redis.from_url(settings.redis_url, decode_responses=False)
 
 
 # In-memory tracking for background eval jobs

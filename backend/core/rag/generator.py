@@ -13,7 +13,7 @@ from core.vectorstore.base import SearchResult
 
 logger = structlog.get_logger(__name__)
 
-MODEL = "gpt-4o"
+MODEL = "gpt-5.2-mini"
 TEMPERATURE = 0.3
 
 CITATION_PATTERN = re.compile(r"\[SOURCE:\s*(.+?),\s*page\s*(\d+)\]")

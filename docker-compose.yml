@@ -10,9 +10,9 @@ services:
     volumes:
       - ./backend:/app
       - upload_data:/app/uploads
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
-      postgres:
-        condition: service_healthy
       redis:
         condition: service_healthy
       chromadb:

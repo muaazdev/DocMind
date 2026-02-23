@@ -55,15 +55,12 @@ async def rerank(
     documents = [r.text for r in results]
     client = cohere.AsyncClientV2(api_key=settings.cohere_api_key)
 
-    try:
-        response = await client.rerank(
-            model=RERANK_MODEL,
-            query=query,
-            documents=documents,
-            top_n=top_n,
-        )
-    finally:
-        await client.close()
+    response = await client.rerank(
+        model=RERANK_MODEL,
+        query=query,
+        documents=documents,
+        top_n=top_n,
+    )
 
     # Build reranked results
     reranked: list[SearchResult] = []

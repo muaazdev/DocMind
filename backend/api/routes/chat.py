@@ -22,7 +22,7 @@ router = APIRouter(prefix="/v1/chat", tags=["chat"])
 
 
 async def _get_redis() -> Redis:
-    return Redis.from_url(settings.redis_url, decode_responses=True)
+    return Redis.from_url(settings.redis_url, decode_responses=False)
 
 
 @router.post("/query")
