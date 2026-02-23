@@ -107,3 +107,7 @@ All routes prefixed `/v1/`. Auth required on all endpoints except `/health` and 
 - `pytest` + `pytest-asyncio` for backend, Playwright for E2E
 - Use `pytest-mock` for external API calls (OpenAI, Cohere)
 - Test fixtures in `tests/fixtures/`
+
+## MCP Tools
+
+- **Context7**: Always use Context7 MCP when needing library/API documentation, code generation, setup or configuration steps — do not wait to be asked. Use `resolve-library-id` then `query-docs` for any library used in this project.
