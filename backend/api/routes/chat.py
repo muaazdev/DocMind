@@ -46,12 +46,12 @@ async def chat_query(
                 session=session,
                 redis=redis,
             ):
-                yield f"data: {json.dumps(event)}\n\n"
+                yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
             yield "data: [DONE]\n\n"
         except Exception:
             logger.exception("chat_query_error", tenant_id=str(tenant.id))
             error_event = {"type": "error", "message": "An error occurred processing your query."}
-            yield f"data: {json.dumps(error_event)}\n\n"
+            yield f"data: {json.dumps(error_event, ensure_ascii=False)}\n\n"
             yield "data: [DONE]\n\n"
         finally:
             await redis.aclose()
