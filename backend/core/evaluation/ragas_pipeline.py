@@ -150,7 +150,7 @@ async def run_evaluation(
     dataset = EvaluationDataset(samples=samples)
 
     openai_client = OpenAI(api_key=settings.openai_api_key)
-    llm = llm_factory("gpt-5.2-mini", client=openai_client)
+    llm = llm_factory("gpt-5-mini", client=openai_client)
     embeddings = RagasOpenAIEmbeddings(
         client=openai_client, model="text-embedding-3-small"
     )

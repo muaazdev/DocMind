@@ -22,7 +22,7 @@ Tasks are in `docmind-spec/tasks.md`, organized into 5 phases (Foundation → RA
 - **Backend**: Python 3.12, FastAPI (async), SQLAlchemy 2 (async), Alembic, Pydantic
 - **Frontend**: Next.js 15 (App Router), TypeScript strict, shadcn/ui, prompt-kit, Recharts, Tailwind CSS
 - **Storage**: PostgreSQL 17, Redis 7, ChromaDB (dev) / Pinecone (prod)
-- **AI/ML**: OpenAI (GPT-4o + text-embedding-3-small), Cohere reranker, LangChain 1.x, RAGAS 0.4+, rank_bm25
+- **AI/ML**: OpenAI (GPT-5-mini + text-embedding-3-small), Cohere reranker, LangChain 1.x, RAGAS 0.4+, rank_bm25
 - **Infra**: Docker Compose, GitHub Actions
 
 ## Commands
@@ -58,7 +58,7 @@ alembic revision --autogenerate -m "description"  # Create new migration
 backend/
 ├── api/routes/          # Thin FastAPI routes (auth, documents, chat, eval, analytics)
 ├── core/
-│   ├── rag/             # engine.py orchestrates: embed → [dense || BM25] → RRF → rerank → GPT-4o stream
+│   ├── rag/             # engine.py orchestrates: embed → [dense || BM25] → RRF → rerank → GPT-5-mini stream
 │   ├── ingestion/       # pipeline.py: parse → chunk → embed → store (async, job status in Redis)
 │   ├── vectorstore/     # VectorStoreInterface ABC — ChromaDB and Pinecone implementations
 │   └── evaluation/      # RAGAS pipeline: synthetic Q&A → RAG → score

@@ -445,7 +445,7 @@ Conversation history:
 **RAG Engine flow**:
 ```
 query → embed query → [dense || sparse] → RRF → Cohere rerank
-     → build prompt → GPT-4o stream → inject citations
+     → build prompt → GPT-5-mini stream → inject citations
      → save to conversation memory → log to QueryLog
 ```
 
@@ -486,7 +486,7 @@ data: [DONE]
 
 **Pipeline**:
 1. Sample `n` chunks from the collection
-2. Generate `n` Q&A pairs using GPT-4o (one Q per chunk)
+2. Generate `n` Q&A pairs using GPT-5-mini (one Q per chunk)
 3. Run the full RAG pipeline on each question
 4. Pass (question, answer, contexts, ground_truth) to RAGAS
 5. Store aggregate scores in `EvalResult` table
@@ -642,7 +642,7 @@ data: [DONE]
 **What to build**:
 - Score summary cards: faithfulness, answer relevancy, context precision, context recall (latest run)
 - `ScoreTrendChart` — Recharts LineChart, one line per metric, X axis = date
-- "Run Evaluation" button with loading state + estimated time warning ("~2 mins, ~20 GPT-4o calls")
+- "Run Evaluation" button with loading state + estimated time warning ("~2 mins, ~20 GPT-5-mini calls")
 - Historical results table: date, all 4 scores, sample size
 
 **Acceptance Criteria**:
