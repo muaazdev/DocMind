@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 const BACKEND_URL = process.env.BACKEND_URL ?? "http://localhost:8000";
 
 export async function POST(req: NextRequest) {
+  console.log("[chat/query] Route Handler hit");
   const apiKey = req.headers.get("x-api-key") ?? "";
   const body = await req.text();
 
