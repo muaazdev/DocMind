@@ -23,7 +23,7 @@ class JobStatusResponse(BaseModel):
 
 
 class DocumentResponse(BaseModel):
-    id: uuid.UUID
+    document_id: uuid.UUID
     filename: str
     file_type: str
     file_size_bytes: int

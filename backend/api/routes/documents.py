@@ -245,7 +245,7 @@ async def list_documents(
     return DocumentListResponse(
         documents=[
             DocumentResponse(
-                id=doc.id,
+                document_id=doc.id,
                 filename=doc.filename,
                 file_type=doc.file_type,
                 file_size_bytes=doc.file_size_bytes,
