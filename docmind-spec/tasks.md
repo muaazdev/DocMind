@@ -689,7 +689,7 @@ data: [DONE]
 ---
 
 ### Task 021: Architecture Diagram + Full README
-**Status**: [ ] Todo  
+**Status**: [x] Done
 **Depends on**: Task 020  
 **Effort**: M
 
@@ -748,4 +748,4 @@ data: [DONE]
 | 018 | Chat Interface + Streaming | Frontend | L | [x] |
 | 019 | Evaluation Dashboard | Frontend | M | [x] |
 | 020 | E2E Testing + Bug Fixes | Polish | M | [x] |
-| 021 | Architecture Diagram + README | Polish | M | [ ] |
+| 021 | Architecture Diagram + README | Polish | M | [x] |
