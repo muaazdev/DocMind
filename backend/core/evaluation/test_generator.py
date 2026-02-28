@@ -38,7 +38,6 @@ async def generate_qa_pairs(
             prompt = GENERATION_PROMPT.format(chunk_text=chunk["text"])
             response = await client.chat.completions.create(
                 model="gpt-5-mini",
-                temperature=0.7,
                 messages=[{"role": "user", "content": prompt}],
             )
 
