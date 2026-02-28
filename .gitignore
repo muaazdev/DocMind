@@ -219,3 +219,5 @@ docmind-spec/
 
 # assistant-related files
 .claude
+test-results/
+playwright-report/
