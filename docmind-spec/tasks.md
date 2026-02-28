@@ -538,7 +538,7 @@ data: [DONE]
 ## Phase 4 — Frontend
 
 ### Task 016: Next.js App Scaffold + Auth
-**Status**: [ ] Todo  
+**Status**: [x] Done
 **Depends on**: Task 003  
 **Effort**: M
 
@@ -569,7 +569,7 @@ data: [DONE]
 ---
 
 ### Task 017: Document Management UI
-**Status**: [ ] Todo  
+**Status**: [x] Done
 **Depends on**: Task 016, Task 007  
 **Effort**: M
 
@@ -598,7 +598,7 @@ data: [DONE]
 ---
 
 ### Task 018: Chat Interface with Streaming + Citations
-**Status**: [ ] Todo  
+**Status**: [x] Done
 **Depends on**: Task 017, Task 013  
 **Effort**: L
 
@@ -633,7 +633,7 @@ data: [DONE]
 ---
 
 ### Task 019: Evaluation Dashboard
-**Status**: [ ] Todo  
+**Status**: [x] Done
 **Depends on**: Task 018, Task 014  
 **Effort**: M
 
@@ -742,10 +742,10 @@ data: [DONE]
 | 012 | LLM Generator + Citations | RAG Core | M | [x] |
 | 013 | RAG Engine + Chat API | RAG Core | L | [x] |
 | 014 | RAGAS Evaluation Pipeline | Evaluation | M | [x] |
-| 015 | Analytics API | Evaluation | S | [ ] |
-| 016 | Next.js Scaffold + Auth | Frontend | M | [ ] |
-| 017 | Document Management UI | Frontend | M | [ ] |
-| 018 | Chat Interface + Streaming | Frontend | L | [ ] |
-| 019 | Evaluation Dashboard | Frontend | M | [ ] |
+| 015 | Analytics API | Evaluation | S | [x] |
+| 016 | Next.js Scaffold + Auth | Frontend | M | [x] |
+| 017 | Document Management UI | Frontend | M | [x] |
+| 018 | Chat Interface + Streaming | Frontend | L | [x] |
+| 019 | Evaluation Dashboard | Frontend | M | [x] |
 | 020 | E2E Testing + Bug Fixes | Polish | M | [ ] |
 | 021 | Architecture Diagram + README | Polish | M | [ ] |
