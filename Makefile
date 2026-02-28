@@ -1,4 +1,4 @@
-.PHONY: dev test lint migrate format check up down logs
+.PHONY: dev test lint migrate format check up down logs e2e e2e-ui e2e-headed
 
 # --- Docker ---
 up:
@@ -37,6 +37,17 @@ migrate:
 
 migrate-down:
 	cd backend && alembic downgrade -1
+
+# --- E2E Tests (Playwright) ---
+# Requires: docker compose up (frontend:3000 + backend:8000 running)
+e2e:
+	npm run e2e
+
+e2e-ui:
+	npm run e2e:ui
+
+e2e-headed:
+	npm run e2e:headed
 
 # --- Frontend ---
 frontend-dev:

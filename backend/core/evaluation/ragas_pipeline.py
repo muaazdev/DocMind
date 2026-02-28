@@ -1,14 +1,17 @@
 """RAGAS evaluation pipeline: synthetic Q&A → RAG → score."""
 
+import asyncio
 import uuid
+from functools import partial
 
 import structlog
-from openai import OpenAI
+from langchain_openai import ChatOpenAI
+from langchain_openai.embeddings import OpenAIEmbeddings
 from ragas import evaluate
 from ragas.dataset_schema import EvaluationDataset, SingleTurnSample
-from ragas.embeddings import OpenAIEmbeddings as RagasOpenAIEmbeddings
-from ragas.llms import llm_factory
-from ragas.metrics.collections import (
+from ragas.embeddings import LangchainEmbeddingsWrapper
+from ragas.llms import LangchainLLMWrapper
+from ragas.metrics import (
     AnswerRelevancy,
     ContextPrecision,
     ContextRecall,
@@ -149,26 +152,34 @@ async def run_evaluation(
     # 4. Score with RAGAS
     dataset = EvaluationDataset(samples=samples)
 
-    openai_client = OpenAI(api_key=settings.openai_api_key)
-    llm = llm_factory("gpt-5-mini", client=openai_client)
-    embeddings = RagasOpenAIEmbeddings(
-        client=openai_client, model="text-embedding-3-small"
+    evaluator_llm = LangchainLLMWrapper(
+        ChatOpenAI(model="gpt-4o-mini", api_key=settings.openai_api_key)
+    )
+    evaluator_embeddings = LangchainEmbeddingsWrapper(
+        OpenAIEmbeddings(model="text-embedding-3-small", api_key=settings.openai_api_key)
     )
 
     metrics = [
-        Faithfulness(llm=llm),
-        AnswerRelevancy(llm=llm, embeddings=embeddings),
-        ContextPrecision(llm=llm),
-        ContextRecall(llm=llm),
+        Faithfulness(llm=evaluator_llm),
+        AnswerRelevancy(llm=evaluator_llm, embeddings=evaluator_embeddings),
+        ContextPrecision(llm=evaluator_llm),
+        ContextRecall(llm=evaluator_llm),
     ]
 
-    result = evaluate(
-        dataset=dataset,
-        metrics=metrics,
-        show_progress=False,
+    # RAGAS evaluate() is synchronous and creates its own event loop internally.
+    # Running it directly in an async context (FastAPI + uvloop) causes a
+    # "Cannot execute nested async code" RuntimeError. Run it in a thread
+    # executor so it gets a clean thread with its own event loop.
+    loop = asyncio.get_event_loop()
+    result = await loop.run_in_executor(
+        None,
+        partial(evaluate, dataset=dataset, metrics=metrics, show_progress=False),
     )
 
-    scores = {k: float(v) for k, v in result.items() if isinstance(v, (int, float))}
+    # EvaluationResult in RAGAS 0.4 is not a plain dict — use to_pandas() to extract scores
+    df = result.to_pandas()
+    metric_keys = ["faithfulness", "answer_relevancy", "context_precision", "context_recall"]
+    scores = {k: float(df[k].mean()) for k in metric_keys if k in df.columns}
 
     logger.info("eval_scores", scores=scores)
 

@@ -663,7 +663,7 @@ data: [DONE]
 ## Phase 5 — Polish + README
 
 ### Task 020: End-to-End Testing + Bug Fixes
-**Status**: [ ] Todo  
+**Status**: [x] Done
 **Depends on**: Task 019  
 **Effort**: M
 
@@ -747,5 +747,5 @@ data: [DONE]
 | 017 | Document Management UI | Frontend | M | [x] |
 | 018 | Chat Interface + Streaming | Frontend | L | [x] |
 | 019 | Evaluation Dashboard | Frontend | M | [x] |
-| 020 | E2E Testing + Bug Fixes | Polish | M | [ ] |
+| 020 | E2E Testing + Bug Fixes | Polish | M | [x] |
 | 021 | Architecture Diagram + README | Polish | M | [ ] |
