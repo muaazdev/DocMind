@@ -13,7 +13,7 @@
 
 > Chat interface with real-time SSE streaming and citation cards
 
-![DocMind Chat Interface](docs/demo-placeholder.png)
+![DocMind Chat Interface](docs/docmind-demo.gif)
 
 *Upload a document, ask questions, and receive AI-generated answers with inline citations pointing to the exact source chunks.*
 
